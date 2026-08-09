@@ -9,7 +9,7 @@ export default function Home() {
         <p className="text-gray-600 mt-4">
           Manage your medicines safely and easily.
         </p>
-         <button className="mt-6 bg-blue-600 text-white px-6 py-3 rounded-lg">
+         <button className="mt-6 bg-blue-600  hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
           Get Started
         </button>
       </div>
