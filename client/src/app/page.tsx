@@ -11,30 +11,50 @@ export default function Home() {
   const [purpose, setPurpose] = useState("");
   const [time, setTime] = useState("");
   const [durationDays, setDurationDays] = useState("");
+  
 
-  const medicines = [
-    {
-      id: 1,
-      name: "Paracetamol",
-      dosage: "500mg",
-      purpose: "Pain and fever relief",
-      time: "08:00 AM",
-    },
-    {
-      id: 2,
-      name: "Vitamin D3",
-      dosage: "1000 IU",
-      purpose: "Vitamin D supplementation",
-      time: "09:00 AM",
-    },
-    {
-      id: 3,
-      name: "Aspirin",
-      dosage: "75mg",
-      purpose: "Blood clot prevention",
-      time: "08:00 PM",
-    },
-  ];
+  const [medicines, setMedicines] = useState([
+  {
+    id: 1,
+    name: "Paracetamol",
+    strength: "500mg",
+    tabletsPerDose: "1",
+    purpose: "Pain and fever relief",
+    time: "08:00",
+    durationDays: "5",
+  },
+  {
+    id: 2,
+    name: "Vitamin D3",
+    strength: "1000 IU",
+    tabletsPerDose: "1",
+    purpose: "Vitamin D supplementation",
+    time: "09:00",
+    durationDays: "30",
+  },
+  {
+    id: 3,
+    name: "Aspirin",
+    strength: "75mg",
+    tabletsPerDose: "1",
+    purpose: "Blood clot prevention",
+    time: "20:00",
+    durationDays: "30",
+  },
+]);
+function addMedicine() {
+  const newMedicine = {
+    id: Date.now(),
+    name: name,
+    strength: strength,
+    tabletsPerDose: tabletsPerDose,
+    purpose: purpose,
+    time: time,
+    durationDays: durationDays,
+  };
+
+  setMedicines([...medicines, newMedicine]);
+}
 
   return (
     <main className="min-h-screen bg-gray-100 flex items-center justify-center">
@@ -95,17 +115,25 @@ export default function Home() {
           onChange={(event) => setDurationDays(event.target.value)}
           className="mt-4 border p-3 rounded-lg w-full text-black placeholder:text-gray-500"
 />
+<button
+  onClick={addMedicine}
+  className="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
+>
+  Add Medicine
+</button>
 
         <div className="mt-6 space-y-4">
           {medicines.map((medicine) => (
-            <MedicineCard
-              key={medicine.id}
-              name={medicine.name}
-              dosage={medicine.dosage}
-              purpose={medicine.purpose}
-              time={medicine.time}
-            />
-          ))}
+  <MedicineCard
+    key={medicine.id}
+    name={medicine.name}
+    strength={medicine.strength}
+    tabletsPerDose={medicine.tabletsPerDose}
+    purpose={medicine.purpose}
+    time={medicine.time}
+    durationDays={medicine.durationDays}
+  />
+))}
         </div>
 
         <p className="mt-6 text-black">
