@@ -54,6 +54,17 @@ function addMedicine() {
   };
 
   setMedicines([...medicines, newMedicine]);
+  setName("");
+  setStrength("");
+  setTabletsPerDose("");
+  setPurpose("");
+  setTime("");
+  setDurationDays(""); 
+}
+function deleteMedicine(id: number) {
+  setMedicines(
+    medicines.filter((medicine) => medicine.id !== id)
+  );
 }
 
   return (
@@ -132,6 +143,8 @@ function addMedicine() {
     purpose={medicine.purpose}
     time={medicine.time}
     durationDays={medicine.durationDays}
+    onDelete={() => deleteMedicine(medicine.id)}
+
   />
 ))}
         </div>
