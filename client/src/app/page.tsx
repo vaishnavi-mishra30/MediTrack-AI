@@ -11,6 +11,7 @@ export default function Home() {
   const [purpose, setPurpose] = useState("");
   const [time, setTime] = useState("");
   const [durationDays, setDurationDays] = useState("");
+  const [editingId, setEditingId] = useState<number | null>(null);
   
 
   const [medicines, setMedicines] = useState([
@@ -65,6 +66,16 @@ function deleteMedicine(id: number) {
   setMedicines(
     medicines.filter((medicine) => medicine.id !== id)
   );
+}
+function editMedicine(medicine: typeof medicines[0]) {
+  setName(medicine.name);
+  setStrength(medicine.strength);
+  setTabletsPerDose(medicine.tabletsPerDose);
+  setPurpose(medicine.purpose);
+  setTime(medicine.time);
+  setDurationDays(medicine.durationDays);
+
+  setEditingId(medicine.id);
 }
 
   return (
@@ -144,6 +155,7 @@ function deleteMedicine(id: number) {
     time={medicine.time}
     durationDays={medicine.durationDays}
     onDelete={() => deleteMedicine(medicine.id)}
+    onEdit={() => editMedicine(medicine)}
 
   />
 ))}
