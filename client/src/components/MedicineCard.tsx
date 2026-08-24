@@ -6,6 +6,7 @@ type MedicineCardProps = {
   time: string;
   durationDays: string;
   onDelete: () => void;
+  onEdit: () => void;
 };
 
 export default function MedicineCard({
@@ -16,6 +17,7 @@ export default function MedicineCard({
   time,
   durationDays,
   onDelete,
+  onEdit,
 }: MedicineCardProps) {
   return (
     <div className="bg-gray-50 p-5 rounded-xl text-left">
@@ -42,6 +44,12 @@ export default function MedicineCard({
       <p className="text-gray-500 mt-2">
         Duration: {durationDays} days
       </p>
+      <button
+        onClick={onEdit}
+        className="mt-4 mr-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
+     >
+        Edit
+     </button>
       <button
         onClick={onDelete}
         className="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg"
