@@ -77,22 +77,53 @@ function editMedicine(medicine: typeof medicines[0]) {
 
   setEditingId(medicine.id);
 }
+function updateMedicine() {
+  setMedicines(
+    medicines.map((medicine) =>
+      medicine.id === editingId
+        ? {
+            ...medicine,
+            name: name,
+            strength: strength,
+            tabletsPerDose: tabletsPerDose,
+            purpose: purpose,
+            time: time,
+            durationDays: durationDays,
+          }
+        : medicine
+    )
+  );
+
+  setEditingId(null);
+
+  setName("");
+  setStrength("");
+  setTabletsPerDose("");
+  setPurpose("");
+  setTime("");
+  setDurationDays("");
+}
 
   return (
-    <main className="min-h-screen bg-gray-100 flex items-center justify-center">
-      <div className="bg-white p-10 rounded-2xl shadow-lg text-center">
-        <h1 className="text-4xl font-bold text-blue-600">
-          Welcome to MediTrack AI
-        </h1>
+    <main className="min-h-screen bg-gray-100 p-6">
+      <div className="max-w-6xl mx-auto bg-white p-8 rounded-2xl shadow-lg">
+        <div className="text-center">
+          <h1 className="text-4xl font-bold text-blue-600">
+              Welcome to MediTrack AI
+          </h1>
 
-        <p className="text-gray-600 mt-4">
-          Manage your medicines safely and easily.
-        </p>
+          <p className="text-gray-600 mt-4">
+             Manage your medicines safely and easily.
+          </p>
+        </div>
+
 
         <button className="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
           Get Started
         </button>
-        <input
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+          <div>
+             <input
           type="text"
           placeholder="Enter medicine name"
           value={name}
@@ -137,13 +168,18 @@ function editMedicine(medicine: typeof medicines[0]) {
           onChange={(event) => setDurationDays(event.target.value)}
           className="mt-4 border p-3 rounded-lg w-full text-black placeholder:text-gray-500"
 />
-<button
-  onClick={addMedicine}
-  className="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
->
-  Add Medicine
-</button>
+        <button
+          onClick={editingId !== null ? updateMedicine : addMedicine}
+          className="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
+        >
+          {editingId !== null ? "Update Medicine" : "Add Medicine"}
+        </button>
 
+
+          </div>
+        
+       
+       
         <div className="mt-6 space-y-4">
           {medicines.map((medicine) => (
   <MedicineCard
@@ -160,7 +196,8 @@ function editMedicine(medicine: typeof medicines[0]) {
   />
 ))}
         </div>
-
+      </div>
+      
         <p className="mt-6 text-black">
           Dose Status: {status}
         </p>
