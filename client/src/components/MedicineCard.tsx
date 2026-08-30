@@ -20,8 +20,8 @@ export default function MedicineCard({
   onEdit,
 }: MedicineCardProps) {
   return (
-    <div className="bg-gray-50 p-5 rounded-xl text-left">
-      <h2 className="text-xl font-semibold text-gray-900">
+    <div className="bg-white p-5 rounded-xl shadow-sm border text-left">
+      <h2 className="text-2xl font-bold text-gray-900">
         {name}
       </h2>
 
