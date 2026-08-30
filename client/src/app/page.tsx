@@ -105,38 +105,48 @@ function updateMedicine() {
 }
 
   return (
-    <main className="min-h-screen bg-gray-100 p-6">
-      <div className="max-w-6xl mx-auto bg-white p-8 rounded-2xl shadow-lg">
-        <div className="text-center">
-          <h1 className="text-4xl font-bold text-blue-600">
-              Welcome to MediTrack AI
-          </h1>
+   <main className="min-h-screen bg-gray-100 p-6">
+  <div className="max-w-6xl mx-auto bg-white p-8 rounded-2xl shadow-lg">
 
-          <p className="text-gray-600 mt-4">
-             Manage your medicines safely and easily.
-          </p>
-        </div>
+    {/* HEADER */}
+    <div className="text-center">
+      <h1 className="text-4xl font-bold text-blue-600">
+        Welcome to MediTrack AI
+      </h1>
 
+      <p className="text-gray-600 mt-4">
+        Manage your medicines safely and easily.
+      </p>
+    </div>
 
-        <button className="mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
-          Get Started
-        </button>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
-          <div>
-             <input
+    {/* TWO COLUMN LAYOUT */}
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+
+      {/* LEFT SIDE — FORM */}
+      <div className="bg-gray-50 p-6 rounded-xl border">
+        <h2 className="text-2xl font-semibold text-gray-900">
+          {editingId !== null ? "Edit Medicine" : "Add Medicine"}
+        </h2>
+
+        <p className="text-gray-500 mt-2">
+          Enter your medicine details below.
+        </p>
+        
+        <input
           type="text"
           placeholder="Enter medicine name"
           value={name}
           onChange={(event) => setName(event.target.value)}
           className="mt-6 border p-3 rounded-lg w-full text-black placeholder:text-gray-500"
-/>
+        />
+
         <input
           type="text"
           placeholder="Enter strength (example: 500mg)"
           value={strength}
           onChange={(event) => setStrength(event.target.value)}
           className="mt-4 border p-3 rounded-lg w-full text-black placeholder:text-gray-500"
-/>
+        />
 
         <input
           type="number"
@@ -144,7 +154,7 @@ function updateMedicine() {
           value={tabletsPerDose}
           onChange={(event) => setTabletsPerDose(event.target.value)}
           className="mt-4 border p-3 rounded-lg w-full text-black placeholder:text-gray-500"
-/>
+        />
 
         <input
           type="text"
@@ -152,14 +162,14 @@ function updateMedicine() {
           value={purpose}
           onChange={(event) => setPurpose(event.target.value)}
           className="mt-4 border p-3 rounded-lg w-full text-black placeholder:text-gray-500"
-/>
+        />
 
         <input
           type="time"
           value={time}
           onChange={(event) => setTime(event.target.value)}
           className="mt-4 border p-3 rounded-lg w-full text-black"
-/>
+        />
 
         <input
           type="number"
@@ -167,82 +177,90 @@ function updateMedicine() {
           value={durationDays}
           onChange={(event) => setDurationDays(event.target.value)}
           className="mt-4 border p-3 rounded-lg w-full text-black placeholder:text-gray-500"
-/>
+        />
+
         <button
           onClick={editingId !== null ? updateMedicine : addMedicine}
           className="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg"
         >
           {editingId !== null ? "Update Medicine" : "Add Medicine"}
         </button>
+      </div>
 
 
-          </div>
-        
-       
-       
+      {/* RIGHT SIDE — MEDICINES */}
+      <div className="bg-gray-50 p-6 rounded-xl border">
+        <h2 className="text-2xl font-semibold text-gray-900">
+          Your Medicines
+        </h2>
+
         <div className="mt-6 space-y-4">
           {medicines.map((medicine) => (
-  <MedicineCard
-    key={medicine.id}
-    name={medicine.name}
-    strength={medicine.strength}
-    tabletsPerDose={medicine.tabletsPerDose}
-    purpose={medicine.purpose}
-    time={medicine.time}
-    durationDays={medicine.durationDays}
-    onDelete={() => deleteMedicine(medicine.id)}
-    onEdit={() => editMedicine(medicine)}
-
-  />
-))}
+            <MedicineCard
+              key={medicine.id}
+              name={medicine.name}
+              strength={medicine.strength}
+              tabletsPerDose={medicine.tabletsPerDose}
+              purpose={medicine.purpose}
+              time={medicine.time}
+              durationDays={medicine.durationDays}
+              onDelete={() => deleteMedicine(medicine.id)}
+              onEdit={() => editMedicine(medicine)}
+            />
+          ))}
         </div>
       </div>
-      
-        <p className="mt-6 text-black">
-          Dose Status: {status}
-        </p>
 
-        {status === "Taken" && (
-          <p className="mt-2 text-green-600">
-            Great! Your dose has been recorded.
-          </p>
-        )}
+    </div>
 
-        {status === "Skipped" && (
-          <p className="mt-2 text-yellow-600">
-            You skipped this dose.
-          </p>
-        )}
 
-        {status === "Missed" && (
-          <p className="mt-2 text-red-600">
-            This dose was missed.
-          </p>
-        )}
+    {/* DOSE STATUS */}
+    <p className="mt-6 text-black">
+      Dose Status: {status}
+    </p>
 
-        <div className="mt-4 flex gap-3 justify-center">
-          <button
-            onClick={() => setStatus("Taken")}
-            className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg"
-          >
-            Take Dose
-          </button>
+    {status === "Taken" && (
+      <p className="mt-2 text-green-600">
+        Great! Your dose has been recorded.
+      </p>
+    )}
 
-          <button
-            onClick={() => setStatus("Skipped")}
-            className="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-2 rounded-lg"
-          >
-            Skip Dose
-          </button>
+    {status === "Skipped" && (
+      <p className="mt-2 text-yellow-600">
+        You skipped this dose.
+      </p>
+    )}
 
-          <button
-            onClick={() => setStatus("Missed")}
-            className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg"
-          >
-            Missed Dose
-          </button>
-        </div>
-      </div>
-    </main>
+    {status === "Missed" && (
+      <p className="mt-2 text-red-600">
+        This dose was missed.
+      </p>
+    )}
+
+    <div className="mt-4 flex gap-3 justify-center">
+      <button
+        onClick={() => setStatus("Taken")}
+        className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg"
+      >
+        Take Dose
+      </button>
+
+      <button
+        onClick={() => setStatus("Skipped")}
+        className="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-2 rounded-lg"
+      >
+        Skip Dose
+      </button>
+
+      <button
+        onClick={() => setStatus("Missed")}
+        className="bg-red-600 hover:bg-red-700 text-white px-5 py-2 rounded-lg"
+      >
+        Missed Dose
+      </button>
+    </div>
+
+  </div>
+</main>
   );
 }
