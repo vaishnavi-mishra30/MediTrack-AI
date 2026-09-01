@@ -21,41 +21,56 @@ export default function MedicineCard({
 }: MedicineCardProps) {
   return (
     <div className="bg-white p-5 rounded-xl shadow-sm border text-left">
-      <h2 className="text-2xl font-bold text-gray-900">
-        {name}
-      </h2>
+      <div className="flex items-center gap-3">
+        <div className="text-3xl">
+          💊
+        </div>
 
-      <p className="text-gray-600 mt-2">
-        Strength: {strength}
-      </p>
+        <h2 className="text-2xl font-bold text-gray-900">
+          {name}
+        </h2>
+     </div>
 
-      <p className="text-gray-600 mt-2">
-        Tablets per dose: {tabletsPerDose}
-      </p>
+    <p className="text-gray-600 mt-2">
+       Strength: <span className="font-semibold text-gray-900">{strength}</span>
+    </p>
 
-      <p className="text-gray-600 mt-2">
-        Purpose: {purpose}
-      </p>
+    <p className="text-gray-600 mt-2">
+      Tablets per dose:{" "}
+    <span className="font-semibold text-gray-900">
+     {tabletsPerDose}
+    </span>
+    </p>
 
-      <p className="text-gray-500 mt-2">
-        Time: {time}
-      </p>
+   <p className="text-gray-600 mt-2">
+     Purpose: <span className="font-semibold text-gray-900">{purpose}</span>
+   </p>
 
-      <p className="text-gray-500 mt-2">
-        Duration: {durationDays} days
-      </p>
-      <button
-        onClick={onEdit}
-        className="mt-4 mr-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
-     >
-        Edit
-     </button>
-      <button
-        onClick={onDelete}
-        className="mt-4 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg"
-      >
-        Delete
-     </button>
+  <p className="text-gray-600 mt-2">
+    Time: <span className="font-semibold text-gray-900">{time}</span>
+</p>
+
+<p className="text-gray-600 mt-2">
+  Duration:{" "}
+  <span className="font-semibold text-gray-900">
+    {durationDays} days
+  </span>
+</p>
+      <div className="mt-4 flex gap-3">
+       <button
+         onClick={onEdit}
+         className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg"
+        >
+          Edit
+        </button>
+
+        <button
+          onClick={onDelete}
+          className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg"
+        >
+           Delete
+        </button>
+      </div>
     </div>
   );
 }
